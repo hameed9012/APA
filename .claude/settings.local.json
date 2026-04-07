@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpx create-next-app@14 . --typescript --tailwind --eslint --app --src-dir=false --import-alias=\"@/*\" --use-pnpm)",
+      "Bash(npm -v)",
+      "Bash(npm install:*)",
+      "Bash(npx create-next-app@14 . --typescript --tailwind --eslint --app --src-dir=false --import-alias=\"@/*\" --use-pnpm)",
+      "Bash(npx create-next-app@14 tempnextapp --typescript --tailwind --eslint --app --src-dir=false --import-alias=\"@/*\" --use-pnpm)",
+      "Bash(pnpm install:*)",
+      "Bash(timeout 20 pnpm dev)",
+      "Bash(pnpm add:*)",
+      "Bash(pnpm build:*)",
+      "Bash(npx next:*)"
+    ]
+  }
+}

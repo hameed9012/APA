@@ -1,9 +1,219 @@
-export default function Home() {
+import Link from "next/link";
+import { supabase } from "@/lib/supabase";
+import { modules } from "@/lib/data";
+import LicenseCard from "@/components/LicenseCard";
+
+export const revalidate = 60;
+
+async function getStats() {
+  try {
+    const [licensesRes, studentsRes, instructorsRes] = await Promise.all([
+      supabase.from("licenses").select("*", { count: "exact", head: true }).eq("status", "active"),
+      supabase.from("enrollments").select("*", { count: "exact", head: true }).eq("status", "approved"),
+      supabase.from("instructors").select("*", { count: "exact", head: true }).eq("active", true),
+    ]);
+    return {
+      graduates: licensesRes.count ?? 0,
+      students: studentsRes.count ?? 0,
+      instructors: instructorsRes.count ?? 0,
+      modules: 0,
+    };
+  } catch {
+    return { graduates: 0, students: 0, instructors: 0, modules: 0 };
+  }
+}
+
+export default async function Home() {
+  const stats = await getStats();
+
+  const statItems = [
+    { value: stats.graduates, label: "Licensed Graduates" },
+    { value: stats.students, label: "Active Students" },
+    { value: stats.instructors, label: "Certified Instructors" },
+    { value: stats.modules, label: "Modules Completed" },
+  ];
+
   return (
-    <main className="min-h-screen flex items-center justify-center bg-navy">
-      <h1 className="text-6xl font-black text-white">
-        ADA
-      </h1>
+    <main>
+      {/* HERO */}
+      <section className="relative bg-navy min-h-screen flex items-center justify-center">
+        <div className="absolute inset-0 opacity-[0.06]">
+          <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="diag" width="20" height="20" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="20" x2="20" y2="0" stroke="#152A56" strokeWidth="1" />
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#diag)" />
+          </svg>
+        </div>
+
+        <div className="relative z-10 text-center px-6 max-w-3xl mx-auto">
+          <p className="text-steel text-[11px] font-medium tracking-[3px] uppercase mb-6">
+            PARP Civilian Operations
+          </p>
+          <h1 className="text-white font-black text-6xl md:text-7xl leading-none mb-6">
+            The Standard for Road Safety
+          </h1>
+          <p className="text-steel text-lg max-w-lg mx-auto mb-10">
+            Apex Driving Academy offers structured, instructor-led driving certification for
+            PARP. Use your own vehicle. No cost. Just proper RP driving education.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link
+              href="/enroll"
+              className="bg-gold text-navy font-semibold px-8 py-3 rounded-none hover:bg-gold-dk transition-colors"
+            >
+              Enroll as a Student
+            </Link>
+            <Link
+              href="/about"
+              className="border-[1.5px] border-gold text-gold font-semibold px-8 py-3 rounded-none hover:bg-gold hover:text-navy transition-colors"
+            >
+              Learn About ADA
+            </Link>
+          </div>
+        </div>
+
+        <div className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-gold" />
+      </section>
+
+      {/* STATS BAR */}
+      <section className="bg-navy-md py-8">
+        <div className="max-w-5xl mx-auto px-6 flex flex-wrap items-center justify-center">
+          {statItems.map((stat, i) => (
+            <div key={stat.label} className="flex items-center">
+              {i > 0 && (
+                <div className="w-[1.5px] h-12 bg-gold mx-6 md:mx-10 hidden sm:block" />
+              )}
+              <div className="text-center px-4 py-2">
+                <p className="text-white font-black text-4xl">{stat.value}</p>
+                <p className="text-steel text-[11px] font-medium tracking-widest uppercase mt-1">
+                  {stat.label}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* HOW IT WORKS */}
+      <section className="bg-cream py-24">
+        <div className="max-w-6xl mx-auto px-6">
+          <p className="text-gold text-[11px] font-medium tracking-[3px] uppercase mb-3">
+            The Program
+          </p>
+          <h2 className="text-navy font-bold text-4xl mb-3">
+            From enrollment to certification
+          </h2>
+          <p className="text-steel text-base mb-12">
+            Four structured modules. Your own vehicle. Your own pace.
+          </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {modules.map((mod) => (
+              <div
+                key={mod.number}
+                className="bg-white border border-navy-lt rounded-none p-6 flex flex-col"
+              >
+                <p className="text-gold text-[11px] font-black tracking-widest mb-3">
+                  {mod.number}
+                </p>
+                <h3 className="text-navy font-bold text-base mb-2">{mod.name}</h3>
+                <p className="text-steel text-sm flex-1">{mod.description}</p>
+                <div className="mt-4">
+                  <span
+                    className={`${mod.difficultyColor} text-white text-xs font-semibold px-2 py-1 rounded-none`}
+                  >
+                    {mod.difficulty}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <p className="text-steel italic text-sm text-center mt-8">
+            Students progress at their own pace. There are no time limits.
+          </p>
+        </div>
+      </section>
+
+      {/* THE LICENSE */}
+      <section className="bg-navy py-24">
+        <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="flex justify-center">
+            <LicenseCard />
+          </div>
+          <div>
+            <h2 className="text-white font-bold text-4xl mb-4">
+              Your ADA Driver&apos;s License
+            </h2>
+            <p className="text-steel text-base mb-6">
+              Complete all four modules and pass the final assessment to receive your
+              official ADA Driver&apos;s License — verifiable in the public registry.
+            </p>
+            <ul className="space-y-3 mb-8">
+              {[
+                "Unique license number tracked in the registry",
+                "Graded assessment with Distinction, Pass, or Conditional tiers",
+                "Fully verifiable by any PARP community member",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <span className="text-gold font-bold mt-0.5">&mdash;</span>
+                  <span className="text-steel text-sm">{item}</span>
+                </li>
+              ))}
+            </ul>
+            <Link
+              href="/enroll"
+              className="bg-gold text-navy font-semibold px-8 py-3 rounded-none hover:bg-gold-dk transition-colors inline-block"
+            >
+              Start the Program
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* INSTRUCTORS PREVIEW */}
+      <section className="bg-cream py-24">
+        <div className="max-w-6xl mx-auto px-6">
+          <h2 className="text-navy font-bold text-4xl mb-12 text-center">
+            Taught by ADA Certified Instructors
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              { name: "Director", initials: "DR", rank: "Director", sessions: 0 },
+              { name: "Co-Director", initials: "CD", rank: "Co-Director", sessions: 0 },
+              { name: "Instructor", initials: "IN", rank: "Instructor", sessions: 0 },
+            ].map((inst) => (
+              <div
+                key={inst.name}
+                className="bg-white border border-navy-lt rounded-none p-6 flex flex-col items-center text-center"
+              >
+                <div className="w-16 h-16 rounded-full bg-navy-md flex items-center justify-center mb-3">
+                  <span className="text-gold font-black text-lg">{inst.initials}</span>
+                </div>
+                <p className="text-navy font-bold">{inst.name}</p>
+                <span
+                  className={`mt-2 text-xs font-semibold px-2 py-1 rounded-none border ${
+                    inst.rank === "Director" || inst.rank === "Co-Director"
+                      ? "border-gold text-gold"
+                      : "border-[#4A9ADB] text-[#4A9ADB]"
+                  }`}
+                >
+                  {inst.rank}
+                </span>
+                <p className="text-steel text-sm mt-3">{inst.sessions} sessions</p>
+              </div>
+            ))}
+          </div>
+          <p className="text-center mt-8">
+            <Link href="/instructors" className="text-gold font-medium hover:underline text-sm">
+              Want to teach? Graduates may apply.
+            </Link>
+          </p>
+        </div>
+      </section>
     </main>
   );
 }
