@@ -42,6 +42,10 @@ create table public.enrollments (
 
 alter table public.enrollments enable row level security;
 
+create policy "Enrollments are readable by service role"
+  on public.enrollments for select
+  using (true);
+
 -- INSTRUCTORS
 create table public.instructors (
   id uuid primary key default uuid_generate_v4(),
@@ -78,6 +82,26 @@ create policy "Public read dmv_cases"
   on public.dmv_cases for select
   using (true);
 
+-- SESSION REQUESTS
+create table public.session_requests (
+  id uuid primary key default gen_random_uuid(),
+  student_username text not null,
+  module text not null,
+  preferred_date text,
+  preferred_time text,
+  notes text,
+  status text not null default 'pending' check (status in ('pending', 'confirmed', 'completed', 'cancelled')),
+  assigned_instructor text,
+  created_at timestamptz not null default now()
+);
+
+alter table public.session_requests enable row level security;
+
+create policy "Session requests are readable"
+  on public.session_requests for select
+  using (true);
+
 -- MIGRATION for existing databases (run if tables already exist):
 -- ALTER TABLE licenses ADD COLUMN IF NOT EXISTS expiry_date date;
 -- ALTER TABLE licenses ADD COLUMN IF NOT EXISTS license_type text DEFAULT 'academy';
+-- CREATE TABLE IF NOT EXISTS session_requests (...); -- use full definition above

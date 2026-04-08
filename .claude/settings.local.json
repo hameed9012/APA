@@ -10,7 +10,12 @@
       "Bash(timeout 20 pnpm dev)",
       "Bash(pnpm add:*)",
       "Bash(pnpm build:*)",
-      "Bash(npx next:*)"
+      "Bash(npx next:*)",
+      "Bash(taskkill //F //IM node.exe)",
+      "Bash(tasklist)",
+      "Bash(netstat -ano)",
+      "Bash(npx tsc:*)",
+      "Bash(curl:*)"
     ]
   }
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, FormEvent } from "react";
+import Link from "next/link";
 
 const requirements = [
   "Read and understood the ADA rules",
@@ -67,47 +68,85 @@ export default function EnrollPage() {
   return (
     <main>
       {/* HEADER */}
-      <section className="bg-navy py-20">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h1 className="text-white font-black text-5xl mb-4">Join ADA</h1>
-          <p className="text-steel text-xl">
+      <section className="relative py-24 overflow-hidden">
+        <div className="absolute inset-0 bg-hero-radial" />
+        <div className="absolute inset-0 dot-grid opacity-20" />
+        <div className="relative max-w-4xl mx-auto px-6 text-center">
+          <span className="badge-gold mb-6 inline-block">Apply Now</span>
+          <h1 className="text-white font-display font-extrabold text-5xl md:text-6xl mb-6">
+            Join ADA
+          </h1>
+          <p className="text-steel text-xl max-w-xl mx-auto">
             Enrollment is open. Use your own vehicle. No cost. Just show up and drive.
           </p>
         </div>
       </section>
 
       {/* FORM SECTION */}
-      <section className="bg-cream py-20">
+      <section className="bg-navy-800 py-24">
         <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Requirements */}
           <div>
-            <h2 className="text-navy font-bold text-2xl mb-6">Requirements</h2>
-            <ul className="space-y-4">
+            <span className="badge-blue mb-4 inline-block">Before You Apply</span>
+            <h2 className="text-white font-display font-bold text-3xl mb-8">Requirements</h2>
+            <ul className="space-y-4 mb-10">
               {requirements.map((req) => (
                 <li key={req} className="flex items-start gap-3">
-                  <span className="text-gold font-bold text-lg">&#10003;</span>
-                  <span className="text-navy text-sm">{req}</span>
+                  <div className="mt-0.5 w-5 h-5 rounded-lg bg-success/10 border border-success/20 flex items-center justify-center shrink-0">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="text-success">
+                      <path d="M20 6L9 17l-5-5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </div>
+                  <span className="text-steel text-sm">{req}</span>
                 </li>
               ))}
             </ul>
+
+            {/* Steps */}
+            <h3 className="text-white font-display font-bold text-xl mb-6">What Happens Next</h3>
+            <div className="space-y-4">
+              {[
+                { step: "01", title: "Application Reviewed", desc: "Staff review within 24 hours" },
+                { step: "02", title: "Student Role Assigned", desc: "Access unlocked to lesson booking" },
+                { step: "03", title: "Book Your First Lesson", desc: "Schedule Module 1 with an instructor" },
+              ].map((item) => (
+                <div key={item.step} className="flex items-start gap-4">
+                  <span className="stat-number font-display font-bold text-lg">{item.step}</span>
+                  <div>
+                    <p className="text-white font-display font-semibold text-sm">{item.title}</p>
+                    <p className="text-steel text-xs">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Form */}
-          <div className="bg-white border border-navy rounded-none p-8">
+          <div className="glass-card rounded-2xl p-8">
             {submitted ? (
-              <div className="border-2 border-green-600 rounded-none p-6">
-                <h3 className="text-green-700 font-bold text-lg mb-2">
+              <div className="flex flex-col items-center text-center py-8">
+                <div className="w-16 h-16 rounded-2xl bg-success/10 border border-success/20 flex items-center justify-center mb-6">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-success">
+                    <path d="M20 6L9 17l-5-5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </div>
+                <h3 className="text-white font-display font-bold text-xl mb-3">
                   Application Received
                 </h3>
-                <p className="text-navy text-sm">
-                  A staff member will review your application and assign your Student role
-                  within 24 hours. You will be contacted via Discord.
+                <p className="text-steel text-sm max-w-sm">
+                  A staff member will review your application and assign your Student
+                  role within 24 hours. You will be contacted via Discord.
                 </p>
+                <Link href="/dashboard" className="btn-outline mt-8 text-sm">
+                  Go to Dashboard
+                </Link>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+                <h3 className="text-white font-display font-bold text-xl mb-2">Enrollment Form</h3>
+
                 <div>
-                  <label className="text-navy text-sm font-semibold block mb-1">
+                  <label className="text-white text-xs font-display font-semibold tracking-wider uppercase block mb-2">
                     Roblox Username
                   </label>
                   <input
@@ -115,12 +154,13 @@ export default function EnrollPage() {
                     required
                     value={form.roblox_username}
                     onChange={(e) => update("roblox_username", e.target.value)}
-                    className="w-full border border-navy rounded-none px-3 py-2 text-navy text-sm focus:outline-none focus:ring-2 focus:ring-gold"
+                    className="input-field"
+                    placeholder="Your Roblox username"
                   />
                 </div>
 
                 <div>
-                  <label className="text-navy text-sm font-semibold block mb-1">
+                  <label className="text-white text-xs font-display font-semibold tracking-wider uppercase block mb-2">
                     Discord Username
                   </label>
                   <input
@@ -128,34 +168,42 @@ export default function EnrollPage() {
                     required
                     value={form.discord_username}
                     onChange={(e) => update("discord_username", e.target.value)}
-                    className="w-full border border-navy rounded-none px-3 py-2 text-navy text-sm focus:outline-none focus:ring-2 focus:ring-gold"
+                    className="input-field"
+                    placeholder="Your Discord username"
                   />
                 </div>
 
                 <div>
-                  <label className="text-navy text-sm font-semibold block mb-2">
+                  <label className="text-white text-xs font-display font-semibold tracking-wider uppercase block mb-3">
                     Have you read the ADA rules?
                   </label>
-                  <div className="flex gap-6">
+                  <div className="flex gap-4">
                     {["yes", "no"].map((val) => (
-                      <label key={val} className="flex items-center gap-2 cursor-pointer">
+                      <label
+                        key={val}
+                        className={`flex-1 text-center cursor-pointer rounded-xl py-3 text-sm font-body font-medium transition-all duration-200 border ${
+                          form.read_rules === val
+                            ? "border-gold bg-gold/10 text-gold"
+                            : "border-surface-border text-steel hover:border-surface-border-hover"
+                        }`}
+                      >
                         <input
                           type="radio"
                           name="read_rules"
                           value={val}
                           checked={form.read_rules === val}
                           onChange={(e) => update("read_rules", e.target.value)}
-                          className="accent-gold"
+                          className="sr-only"
                           required
                         />
-                        <span className="text-navy text-sm capitalize">{val === "yes" ? "Yes" : "No"}</span>
+                        {val === "yes" ? "Yes" : "No"}
                       </label>
                     ))}
                   </div>
                 </div>
 
                 <div>
-                  <label className="text-navy text-sm font-semibold block mb-1">
+                  <label className="text-white text-xs font-display font-semibold tracking-wider uppercase block mb-2">
                     Why do you want to join ADA?
                   </label>
                   <textarea
@@ -163,114 +211,84 @@ export default function EnrollPage() {
                     rows={4}
                     value={form.reason}
                     onChange={(e) => update("reason", e.target.value)}
-                    className="w-full border border-navy rounded-none px-3 py-2 text-navy text-sm focus:outline-none focus:ring-2 focus:ring-gold resize-none"
+                    className="input-field resize-none"
+                    placeholder="Tell us why you want to learn to drive properly..."
                   />
                 </div>
 
-                <div>
-                  <label className="text-navy text-sm font-semibold block mb-1">
-                    Sessions per week you can commit to
-                  </label>
-                  <select
-                    required
-                    value={form.sessions_per_week}
-                    onChange={(e) => update("sessions_per_week", e.target.value)}
-                    className="w-full border border-navy rounded-none px-3 py-2 text-navy text-sm focus:outline-none focus:ring-2 focus:ring-gold bg-white"
-                  >
-                    <option value="">Select...</option>
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                    <option value="4+">4+</option>
-                  </select>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-white text-xs font-display font-semibold tracking-wider uppercase block mb-2">
+                      Sessions/Week
+                    </label>
+                    <select
+                      required
+                      value={form.sessions_per_week}
+                      onChange={(e) => update("sessions_per_week", e.target.value)}
+                      className="input-field"
+                    >
+                      <option value="">Select...</option>
+                      <option value="1">1</option>
+                      <option value="2">2</option>
+                      <option value="3">3</option>
+                      <option value="4+">4+</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="text-white text-xs font-display font-semibold tracking-wider uppercase block mb-2">
+                      Preferred Times
+                    </label>
+                    <select
+                      required
+                      value={form.preferred_times}
+                      onChange={(e) => update("preferred_times", e.target.value)}
+                      className="input-field"
+                    >
+                      <option value="">Select...</option>
+                      <option value="Evenings">Evenings</option>
+                      <option value="Weekends">Weekends</option>
+                      <option value="Flexible">Flexible</option>
+                      <option value="Any">Any</option>
+                    </select>
+                  </div>
                 </div>
 
                 <div>
-                  <label className="text-navy text-sm font-semibold block mb-1">
-                    Preferred lesson times
-                  </label>
-                  <select
-                    required
-                    value={form.preferred_times}
-                    onChange={(e) => update("preferred_times", e.target.value)}
-                    className="w-full border border-navy rounded-none px-3 py-2 text-navy text-sm focus:outline-none focus:ring-2 focus:ring-gold bg-white"
-                  >
-                    <option value="">Select...</option>
-                    <option value="Evenings">Evenings</option>
-                    <option value="Weekends">Weekends</option>
-                    <option value="Flexible">Flexible</option>
-                    <option value="Any">Any</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="text-navy text-sm font-semibold block mb-1">
+                  <label className="text-white text-xs font-display font-semibold tracking-wider uppercase block mb-2">
                     How did you hear about ADA?{" "}
-                    <span className="text-steel font-normal">(optional)</span>
+                    <span className="text-steel/50 normal-case tracking-normal">(optional)</span>
                   </label>
                   <input
                     type="text"
                     value={form.heard_about}
                     onChange={(e) => update("heard_about", e.target.value)}
-                    className="w-full border border-navy rounded-none px-3 py-2 text-navy text-sm focus:outline-none focus:ring-2 focus:ring-gold"
+                    className="input-field"
+                    placeholder="Word of mouth, Discord, etc."
                   />
                 </div>
 
                 {error && (
-                  <p className="text-red-600 text-sm font-medium">{error}</p>
+                  <div className="flex items-center gap-2 px-4 py-3 rounded-xl bg-danger/10 border border-danger/20">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-danger shrink-0">
+                      <circle cx="12" cy="12" r="10" /><path d="M15 9l-6 6M9 9l6 6" />
+                    </svg>
+                    <p className="text-danger text-sm">{error}</p>
+                  </div>
                 )}
 
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full bg-gold text-navy font-semibold py-3 rounded-none hover:bg-gold-dk transition-colors disabled:opacity-50"
+                  className="btn-primary text-center !rounded-xl disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  {submitting ? "Submitting..." : "Submit Enrollment Application"}
+                  {submitting ? "Submitting..." : "Submit Application"}
                 </button>
 
-                <p className="text-steel text-xs text-center">
+                <p className="text-steel/50 text-xs text-center">
                   Applications are reviewed within 24 hours.
                 </p>
               </form>
             )}
-          </div>
-        </div>
-      </section>
-
-      {/* WHAT HAPPENS NEXT */}
-      <section className="bg-navy py-16">
-        <div className="max-w-4xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row items-start md:items-center gap-8">
-            {[
-              {
-                step: "1",
-                title: "Application Reviewed",
-                desc: "Staff review within 24 hours",
-              },
-              {
-                step: "2",
-                title: "Student Role Assigned",
-                desc: "Access unlocked to lesson booking",
-              },
-              {
-                step: "3",
-                title: "Book Your First Lesson",
-                desc: "Schedule Module 1",
-              },
-            ].map((item, i) => (
-              <div key={item.step} className="flex items-center gap-4 flex-1">
-                {i > 0 && (
-                  <div className="hidden md:block w-12 h-[1.5px] bg-gold shrink-0" />
-                )}
-                <div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="text-gold font-black text-sm">{item.step}</span>
-                    <h3 className="text-white font-bold text-sm">{item.title}</h3>
-                  </div>
-                  <p className="text-steel text-xs">{item.desc}</p>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </section>

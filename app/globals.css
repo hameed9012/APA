@@ -2,6 +2,294 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root {
+  --gold: #D4A843;
+  --gold-light: #F0D78C;
+  --navy: #070B14;
+  --navy-light: #141B2D;
+  --grain-opacity: 0.03;
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ============================================================
+   BASE STYLES
+   ============================================================ */
 body {
-  @apply bg-navy text-white;
+  @apply bg-navy-800 text-white font-body antialiased;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(212, 168, 67, 0.3);
+  color: #fff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #070B14;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 168, 67, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 168, 67, 0.5);
+}
+
+/* ============================================================
+   GRAIN TEXTURE OVERLAY
+   ============================================================ */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.5'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+}
+
+/* ============================================================
+   GLASS MORPHISM
+   ============================================================ */
+.glass {
+  background: rgba(7, 11, 20, 0.6);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all var(--transition-smooth);
+}
+
+.glass-card:hover {
+  border-color: rgba(212, 168, 67, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 20px rgba(212, 168, 67, 0.05);
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   GRADIENT BORDERS
+   ============================================================ */
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(212, 168, 67, 0.5) 0%, transparent 50%, rgba(212, 168, 67, 0.2) 100%);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn-primary {
+  @apply relative overflow-hidden font-display font-bold text-sm tracking-wide;
+  background: linear-gradient(135deg, #D4A843 0%, #E4B856 50%, #D4A843 100%);
+  color: #070B14;
+  padding: 0.75rem 2rem;
+  border-radius: 0.75rem;
+  transition: all var(--transition-smooth);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 30px rgba(212, 168, 67, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.2) 50%, transparent 100%);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.btn-primary:hover::after {
+  transform: translateX(100%);
+}
+
+.btn-outline {
+  @apply font-display font-bold text-sm tracking-wide;
+  color: var(--gold);
+  padding: 0.75rem 2rem;
+  border-radius: 0.75rem;
+  border: 1.5px solid rgba(212, 168, 67, 0.4);
+  transition: all var(--transition-smooth);
+}
+
+.btn-outline:hover {
+  border-color: var(--gold);
+  background: rgba(212, 168, 67, 0.1);
+  box-shadow: 0 0 20px rgba(212, 168, 67, 0.1);
+}
+
+/* ============================================================
+   SECTION DIVIDERS
+   ============================================================ */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(212, 168, 67, 0.3) 50%, transparent 100%);
+}
+
+/* ============================================================
+   DOT GRID PATTERN
+   ============================================================ */
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(212, 168, 67, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ============================================================
+   ANIMATED COUNTER
+   ============================================================ */
+.stat-number {
+  @apply font-display font-black;
+  background: linear-gradient(135deg, #D4A843, #F0D78C);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================================
+   STAGGER ANIMATION DELAYS
+   ============================================================ */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+.stagger-6 { animation-delay: 0.6s; }
+
+/* ============================================================
+   NOTIFICATION BADGE
+   ============================================================ */
+.notification-badge {
+  @apply absolute -top-1 -right-1 w-5 h-5 rounded-full text-[10px] font-bold flex items-center justify-center;
+  background: linear-gradient(135deg, #EF4444, #DC2626);
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.4);
+  animation: pulseSoft 2s ease-in-out infinite;
+}
+
+/* ============================================================
+   FORM INPUTS
+   ============================================================ */
+.input-field {
+  @apply w-full bg-navy-700 border border-surface-border rounded-xl px-4 py-3 text-white text-sm font-body;
+  @apply focus:outline-none focus:border-gold-400 focus:ring-1 focus:ring-gold-400/30;
+  @apply placeholder:text-steel-dark;
+  transition: all var(--transition-fast);
+}
+
+.input-field:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* ============================================================
+   TABLE STYLES
+   ============================================================ */
+.table-header {
+  @apply text-steel text-[11px] font-display font-semibold tracking-[0.15em] uppercase py-4 pr-4;
+}
+
+.table-cell {
+  @apply py-4 pr-4 text-sm;
+}
+
+/* ============================================================
+   TAG / BADGE
+   ============================================================ */
+.badge {
+  @apply inline-flex items-center gap-1 text-[10px] font-display font-bold tracking-wider uppercase px-2.5 py-1 rounded-lg;
+}
+
+.badge-gold {
+  @apply badge;
+  background: rgba(212, 168, 67, 0.15);
+  color: #D4A843;
+  border: 1px solid rgba(212, 168, 67, 0.2);
+}
+
+.badge-blue {
+  @apply badge;
+  background: rgba(59, 130, 246, 0.15);
+  color: #60A5FA;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.badge-green {
+  @apply badge;
+  background: rgba(34, 197, 94, 0.15);
+  color: #22C55E;
+  border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.badge-red {
+  @apply badge;
+  background: rgba(239, 68, 68, 0.15);
+  color: #EF4444;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.badge-gray {
+  @apply badge;
+  background: rgba(255, 255, 255, 0.06);
+  color: #8FA9C8;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ============================================================
+   PANEL SIDEBAR
+   ============================================================ */
+.panel-sidebar {
+  @apply fixed left-0 top-0 bottom-0 w-64 bg-navy-900 border-r border-surface-border;
+  @apply flex flex-col;
+}
+
+.panel-nav-item {
+  @apply flex items-center gap-3 px-4 py-3 text-sm font-body text-steel rounded-lg mx-2;
+  @apply transition-all duration-200;
+}
+
+.panel-nav-item:hover {
+  @apply bg-surface text-white;
+}
+
+.panel-nav-item.active {
+  @apply bg-gold/10 text-gold;
+  border-left: 2px solid var(--gold);
+}
+
+/* ============================================================
+   RESPONSIVE UTILITIES
+   ============================================================ */
+@media (max-width: 768px) {
+  .glass-card:hover {
+    transform: none;
+  }
 }
