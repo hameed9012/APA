@@ -1,25 +1,26 @@
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
-import { modules } from "@/lib/data";
 import LicenseCard from "@/components/LicenseCard";
 
 export const revalidate = 60;
 
 async function getStats() {
   try {
-    const [licensesRes, studentsRes, instructorsRes] = await Promise.all([
+    const [licensesRes, studentsRes, instructorsRes, dmvRes] = await Promise.all([
       supabase.from("licenses").select("*", { count: "exact", head: true }).eq("status", "active"),
       supabase.from("enrollments").select("*", { count: "exact", head: true }).eq("status", "approved"),
       supabase.from("instructors").select("*", { count: "exact", head: true }).eq("active", true),
+      supabase.from("dmv_cases").select("*", { count: "exact", head: true }),
     ]);
     return {
       graduates: licensesRes.count ?? 0,
       students: studentsRes.count ?? 0,
       instructors: instructorsRes.count ?? 0,
       modules: 0,
+      dmvCases: dmvRes.count ?? 0,
     };
   } catch {
-    return { graduates: 0, students: 0, instructors: 0, modules: 0 };
+    return { graduates: 0, students: 0, instructors: 0, modules: 0, dmvCases: 0 };
   }
 }
 
@@ -31,6 +32,7 @@ export default async function Home() {
     { value: stats.students, label: "Active Students" },
     { value: stats.instructors, label: "Certified Instructors" },
     { value: stats.modules, label: "Modules Completed" },
+    { value: stats.dmvCases, label: "DMV Cases Processed" },
   ];
 
   return (
@@ -53,11 +55,12 @@ export default async function Home() {
             PARP Civilian Operations
           </p>
           <h1 className="text-white font-black text-6xl md:text-7xl leading-none mb-6">
-            The Standard for Road Safety
+            The Road Starts Here
           </h1>
           <p className="text-steel text-lg max-w-lg mx-auto mb-10">
-            Apex Driving Academy offers structured, instructor-led driving certification for
-            PARP. Use your own vehicle. No cost. Just proper RP driving education.
+            Apex Driving Authority is PARP&apos;s official civilian licensing organization.
+            Get certified through the Academy or walk in to the DMV — either way, you leave
+            with a real ADA credential.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
@@ -80,13 +83,13 @@ export default async function Home() {
 
       {/* STATS BAR */}
       <section className="bg-navy-md py-8">
-        <div className="max-w-5xl mx-auto px-6 flex flex-wrap items-center justify-center">
+        <div className="max-w-6xl mx-auto px-6 flex flex-wrap items-center justify-center">
           {statItems.map((stat, i) => (
             <div key={stat.label} className="flex items-center">
               {i > 0 && (
-                <div className="w-[1.5px] h-12 bg-gold mx-6 md:mx-10 hidden sm:block" />
+                <div className="w-[1.5px] h-12 bg-gold mx-4 md:mx-8 hidden sm:block" />
               )}
-              <div className="text-center px-4 py-2">
+              <div className="text-center px-3 py-2">
                 <p className="text-white font-black text-4xl">{stat.value}</p>
                 <p className="text-steel text-[11px] font-medium tracking-widest uppercase mt-1">
                   {stat.label}
@@ -97,44 +100,66 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* HOW IT WORKS */}
+      {/* TWO WAYS TO GET LICENSED */}
       <section className="bg-cream py-24">
         <div className="max-w-6xl mx-auto px-6">
           <p className="text-gold text-[11px] font-medium tracking-[3px] uppercase mb-3">
-            The Program
+            Get Licensed
           </p>
           <h2 className="text-navy font-bold text-4xl mb-3">
-            From enrollment to certification
+            Two Ways to Get Licensed
           </h2>
           <p className="text-steel text-base mb-12">
-            Four structured modules. Your own vehicle. Your own pace.
+            Choose the path that fits you. Same license either way.
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {modules.map((mod) => (
-              <div
-                key={mod.number}
-                className="bg-white border border-navy-lt rounded-none p-6 flex flex-col"
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* The Academy */}
+            <div className="bg-white border border-navy-lt rounded-none p-8 flex flex-col">
+              <h3 className="text-navy font-bold text-2xl mb-4">The Academy</h3>
+              <ul className="space-y-3 flex-1">
+                {[
+                  "Complete our structured 4-module program",
+                  "Learn from a certified ADA instructor",
+                  "Your own vehicle, your own pace",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <span className="text-gold font-bold mt-0.5">&mdash;</span>
+                    <span className="text-steel text-sm">{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href="/enroll"
+                className="bg-gold text-navy font-semibold px-8 py-3 rounded-none hover:bg-gold-dk transition-colors text-center mt-6"
               >
-                <p className="text-gold text-[11px] font-black tracking-widest mb-3">
-                  {mod.number}
-                </p>
-                <h3 className="text-navy font-bold text-base mb-2">{mod.name}</h3>
-                <p className="text-steel text-sm flex-1">{mod.description}</p>
-                <div className="mt-4">
-                  <span
-                    className={`${mod.difficultyColor} text-white text-xs font-semibold px-2 py-1 rounded-none`}
-                  >
-                    {mod.difficulty}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
+                Enroll in the Academy
+              </Link>
+            </div>
 
-          <p className="text-steel italic text-sm text-center mt-8">
-            Students progress at their own pace. There are no time limits.
-          </p>
+            {/* The DMV */}
+            <div className="bg-white border border-navy-lt rounded-none p-8 flex flex-col">
+              <h3 className="text-navy font-bold text-2xl mb-4">The DMV</h3>
+              <ul className="space-y-3 flex-1">
+                {[
+                  "Already know how to drive?",
+                  "Walk in and sit a direct practical test",
+                  "Same license, no school program required",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <span className="text-gold font-bold mt-0.5">&mdash;</span>
+                    <span className="text-steel text-sm">{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href="/dmv"
+                className="border-[1.5px] border-gold text-gold font-semibold px-8 py-3 rounded-none hover:bg-gold hover:text-navy transition-colors text-center mt-6"
+              >
+                Visit the DMV
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 

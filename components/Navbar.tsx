@@ -10,6 +10,7 @@ const navLinks = [
   { href: "/about", label: "About" },
   { href: "/enroll", label: "Enroll" },
   { href: "/registry", label: "Registry" },
+  { href: "/dmv", label: "DMV" },
   { href: "/instructors", label: "Instructors" },
 ];
 
@@ -26,7 +27,7 @@ export default function Navbar() {
         <div className="flex flex-col">
           <span className="text-white font-black text-2xl leading-none">APEX</span>
           <span className="text-gold font-semibold text-[10px] tracking-widest">
-            DRIVING ACADEMY
+            DRIVING AUTHORITY
           </span>
         </div>
       </Link>

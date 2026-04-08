@@ -21,7 +21,7 @@ export default function Footer() {
               <div className="flex flex-col">
                 <span className="text-white font-black text-lg leading-none">APEX</span>
                 <span className="text-gold font-semibold text-[10px] tracking-widest">
-                  DRIVING ACADEMY
+                  DRIVING AUTHORITY
                 </span>
               </div>
             </div>
@@ -70,7 +70,7 @@ export default function Footer() {
       {/* Bottom bar */}
       <div className="border-t-[1.5px] border-gold">
         <p className="text-center text-steel text-[11px] py-6 px-6">
-          Apex Driving Academy &middot; PARP Civilian Operations &middot; Drive with purpose.
+          Apex Driving Authority &middot; PARP Civilian Operations &middot; Drive with purpose.
           Teach with precision.
         </p>
       </div>

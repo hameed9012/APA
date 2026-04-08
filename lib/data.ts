@@ -38,6 +38,7 @@ export interface License {
   status: "active" | "suspended" | "revoked";
   assessed_by: string;
   modules_completed: string[];
+  license_type?: "academy" | "walkin";
 }
 
 export interface Instructor {
@@ -151,12 +152,28 @@ export const ranks: RankDefinition[] = [
     order: 3,
   },
   {
+    name: "DMV Senior Officer",
+    color: "#E6C87A",
+    borderColor: "border-[#E6C87A]",
+    textColor: "text-[#E6C87A]",
+    description: "Suspensions, revocations, appeal reviews.",
+    order: 4,
+  },
+  {
+    name: "DMV Officer",
+    color: "#C9A84C",
+    borderColor: "border-gold",
+    textColor: "text-gold",
+    description: "Walk-in tests, renewals, replacements, lookups.",
+    order: 5,
+  },
+  {
     name: "Instructor",
     color: "#4A9ADB",
     borderColor: "border-[#4A9ADB]",
     textColor: "text-[#4A9ADB]",
     description: "Certified to lead all standard training modules.",
-    order: 4,
+    order: 6,
   },
   {
     name: "Trainee Instructor",
@@ -164,7 +181,7 @@ export const ranks: RankDefinition[] = [
     borderColor: "border-[#2A78C0]",
     textColor: "text-[#2A78C0]",
     description: "Graduate in training to become a full instructor. Shadows sessions.",
-    order: 5,
+    order: 7,
   },
   {
     name: "Graduate",
@@ -172,7 +189,7 @@ export const ranks: RankDefinition[] = [
     borderColor: "border-[#4ADB8A]",
     textColor: "text-[#4ADB8A]",
     description: "Completed all modules and holds an ADA Driver\u2019s License.",
-    order: 6,
+    order: 8,
   },
   {
     name: "Student",
@@ -180,7 +197,7 @@ export const ranks: RankDefinition[] = [
     borderColor: "border-steel",
     textColor: "text-steel",
     description: "Currently enrolled and progressing through the program.",
-    order: 7,
+    order: 9,
   },
 ];
 

@@ -11,9 +11,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Apex Driving Academy | PARP Civilian Operations",
+  title: "Apex Driving Authority | PARP Civilian Licensing",
   description:
-    "Structured, instructor-led driving certification for PARP. Use your own vehicle. No cost. Just proper RP driving education.",
+    "PARP's official civilian licensing organization. Get certified through the Academy or walk in to the DMV.",
 };
 
 export default function RootLayout({

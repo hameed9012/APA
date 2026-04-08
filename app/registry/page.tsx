@@ -102,7 +102,7 @@ export default function RegistryPage() {
               <p className="text-navy font-black text-7xl">{totalCount}</p>
               <p className="text-steel text-sm mt-2">Licenses Issued</p>
               <p className="text-steel text-xs mt-4">
-                The registry grows as students complete the program.
+                The registry grows as students and walk-in applicants complete the ADA program.
               </p>
             </div>
           ) : (
@@ -121,6 +121,9 @@ export default function RegistryPage() {
                     </th>
                     <th className="text-navy text-xs font-semibold tracking-widest uppercase py-3 pr-4">
                       Issue Date
+                    </th>
+                    <th className="text-navy text-xs font-semibold tracking-widest uppercase py-3 pr-4">
+                      Type
                     </th>
                     <th className="text-navy text-xs font-semibold tracking-widest uppercase py-3 pr-4">
                       Modules
@@ -147,6 +150,17 @@ export default function RegistryPage() {
                       </td>
                       <td className="text-navy py-3 pr-4 text-sm">
                         {new Date(lic.issue_date).toLocaleDateString()}
+                      </td>
+                      <td className="py-3 pr-4">
+                        <span
+                          className={`text-[10px] font-semibold px-2 py-0.5 rounded-none ${
+                            lic.license_type === "walkin"
+                              ? "bg-gold text-navy"
+                              : "bg-steel text-white"
+                          }`}
+                        >
+                          {lic.license_type === "walkin" ? "WALK-IN" : "ACADEMY"}
+                        </span>
                       </td>
                       <td className="py-3 pr-4">
                         <div className="flex gap-1">

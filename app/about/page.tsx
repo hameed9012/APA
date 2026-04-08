@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { gradeBands, ranks } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "About ADA | Apex Driving Academy",
+  title: "About ADA | Apex Driving Authority",
   description:
-    "Learn about ADA's mission, how sessions work, our grading system, and rank structure.",
+    "Learn about ADA's mission, the Academy, the DMV, grading system, and rank structure.",
 };
 
 export default function AboutPage() {
@@ -26,12 +26,12 @@ export default function AboutPage() {
           <div>
             <h2 className="text-navy font-bold text-3xl mb-4">Our Mission</h2>
             <p className="text-navy text-base leading-relaxed">
-              Apex Driving Academy was founded to raise the bar for road safety within PARP.
+              Apex Driving Authority was founded to raise the bar for road safety within PARP.
               Too many drivers treat the roads as a playground — weaving through traffic,
-              ignoring signals, and causing needless collisions. ADA provides a structured,
-              instructor-led program that teaches real driving discipline using live roads and
-              your own vehicle. No cost, no gimmicks — just proper education from certified
-              instructors who have been through the program themselves.
+              ignoring signals, and causing needless collisions. ADA provides structured
+              certification through two paths: the Academy school program and the DMV
+              walk-in testing system. No cost, no gimmicks — just proper standards from
+              a team that cares about how people drive.
             </p>
           </div>
           <div className="border-l-4 border-gold pl-6">
@@ -39,6 +39,58 @@ export default function AboutPage() {
               &ldquo;An ADA license isn&apos;t just proof you passed — it&apos;s proof you
               actually care about how you drive.&rdquo;
             </blockquote>
+          </div>
+        </div>
+      </section>
+
+      {/* TWO FUNCTIONS */}
+      <section className="bg-navy py-20">
+        <div className="max-w-6xl mx-auto px-6">
+          <h2 className="text-white font-bold text-3xl mb-10 text-center">
+            One Organization. Two Functions.
+          </h2>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {/* The Academy */}
+            <div className="border border-navy-lt rounded-none p-8">
+              <h3 className="text-gold font-bold text-xl mb-4">The Academy</h3>
+              <p className="text-steel text-sm mb-4">
+                A structured driving school with instructor-led lessons and graded assessments.
+              </p>
+              <ul className="space-y-2">
+                {[
+                  "4 structured modules from basics to final assessment",
+                  "Certified instructor-led sessions",
+                  "Use your own vehicle on live roads",
+                  "Graded final assessment with tiered results",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <span className="text-gold font-bold mt-0.5">&mdash;</span>
+                    <span className="text-steel text-sm">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* The DMV */}
+            <div className="border border-navy-lt rounded-none p-8">
+              <h3 className="text-gold font-bold text-xl mb-4">The DMV</h3>
+              <p className="text-steel text-sm mb-4">
+                The licensing authority that handles everything beyond the school program.
+              </p>
+              <ul className="space-y-2">
+                {[
+                  "Walk-in practical tests for experienced drivers",
+                  "License renewals before 60-day expiry",
+                  "Public license lookup and verification",
+                  "Suspension and revocation proceedings",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <span className="text-gold font-bold mt-0.5">&mdash;</span>
+                    <span className="text-steel text-sm">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>

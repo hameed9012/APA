@@ -16,7 +16,7 @@ export default function LogoMark({ variant = "dark", size = 240 }: LogoMarkProps
       height={size}
       viewBox="0 0 240 240"
       xmlns="http://www.w3.org/2000/svg"
-      aria-label="Apex Driving Academy seal"
+      aria-label="Apex Driving Authority seal"
     >
       {variant === "light" && <circle cx="120" cy="120" r="120" fill={colors.bg} />}
 
@@ -39,7 +39,7 @@ export default function LogoMark({ variant = "dark", size = 240 }: LogoMarkProps
 
       <text fill={colors.text} fontSize="9" fontWeight="600" letterSpacing="3">
         <textPath href="#arcPath" startOffset="50%" textAnchor="middle">
-          APEX DRIVING ACADEMY &#xB7; CIVILIAN OPERATIONS &#xB7;
+          APEX DRIVING AUTHORITY &#xB7; CIVILIAN OPERATIONS &#xB7;
         </textPath>
       </text>
 

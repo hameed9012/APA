@@ -55,7 +55,7 @@ export async function POST(request: NextRequest) {
         body: JSON.stringify({
           embeds: [
             {
-              title: "New ADA Enrollment Application",
+              title: "New ADA Enrollment Application — Apex Driving Authority",
               color: 0xc9a84c,
               fields: [
                 { name: "Roblox Username", value: roblox_username, inline: true },
