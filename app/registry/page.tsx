@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { supabase } from "@/lib/supabase";
 import type { License } from "@/lib/data";
 
 export default function RegistryPage() {
@@ -17,20 +16,12 @@ export default function RegistryPage() {
   async function fetchLicenses(query?: string) {
     setLoading(true);
     try {
-      let req = supabase
-        .from("licenses")
-        .select("*", { count: "exact" })
-        .order("issue_date", { ascending: false });
-
-      if (query && query.trim()) {
-        req = req.or(
-          `license_number.ilike.%${query.trim()}%,roblox_username.ilike.%${query.trim()}%`
-        );
-      }
-
-      const { data, count } = await req;
-      setLicenses((data as License[]) ?? []);
-      setTotalCount(count ?? 0);
+      const params = new URLSearchParams();
+      if (query?.trim()) params.set("q", query.trim());
+      const res = await fetch(`/api/registry?${params}`);
+      const json = await res.json();
+      setLicenses((json.licenses as License[]) ?? []);
+      setTotalCount(json.count ?? 0);
     } catch {
       setLicenses([]);
       setTotalCount(0);

@@ -1,14 +1,21 @@
 import { createClient, SupabaseClient } from "@supabase/supabase-js";
 
+function getUrl(): string | undefined {
+  return process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
+}
+
+function getAnonKey(): string | undefined {
+  return process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY;
+}
+
 let _supabase: SupabaseClient | null = null;
 
-// Browser client — public reads only (lazy init to avoid build-time crash)
+// Public reads client (lazy init to avoid build-time crash)
 export function getSupabase(): SupabaseClient {
   if (!_supabase) {
-    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    const url = getUrl();
+    const key = getAnonKey();
     if (!url || !key) {
-      // Return a dummy client that returns empty results during build
       return createClient("https://placeholder.supabase.co", "placeholder");
     }
     _supabase = createClient(url, key);
@@ -25,8 +32,9 @@ export const supabase = new Proxy({} as SupabaseClient, {
 
 // Server client — for API routes that need write access
 export function createServerClient(): SupabaseClient {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const url = getUrl();
+  const serviceRoleKey =
+    process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !serviceRoleKey) {
     throw new Error("Missing Supabase environment variables for server client");
   }
